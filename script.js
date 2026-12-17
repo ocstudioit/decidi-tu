@@ -10,8 +10,6 @@
   const input = document.querySelector('#choice-input');
   const count = document.querySelector('#choice-count');
   const spinButton = document.querySelector('#spin-button');
-  const hint = document.querySelector('#spin-hint');
-  const pepTalkText = document.querySelector('#pep-talk-text');
   const modal = document.querySelector('#result-modal');
   const resultChoice = document.querySelector('#result-choice');
   const retryButton = document.querySelector('#retry-button');
@@ -34,13 +32,6 @@
     'Sono tre volte che ci proviamo...',
     'Forse dovremmo chiedere a qualcun altro.'
   ];
-  const encouragements = [
-    'Qualunque cosa scegli, può essere quella giusta.',
-    'Non serve pensarci all’infinito: scegli ciò che ti fa sorridere.',
-    'Fidati di te. La ruota ti dà solo una mano.',
-    'Una scelta fatta vale più di mille dubbi.'
-  ];
-  let previousEncouragement = -1;
   const toastQueue = [];
   let toastTimer = null;
 
@@ -76,12 +67,6 @@
     document.querySelector('.brand').focus();
   }
 
-  function updateEncouragement() {
-    const options = encouragements.map((_, index) => index).filter(index => index !== previousEncouragement);
-    previousEncouragement = options[Math.floor(Math.random() * options.length)];
-    pepTalkText.textContent = encouragements[previousEncouragement];
-  }
-
   function drawWheel() {
     const size = wheel.width;
     const center = size / 2;
@@ -106,7 +91,8 @@
       ctx.save(); ctx.translate(center, center); ctx.rotate(start + slice / 2);
       const maxWidth = radius * .62;
       let label = choice;
-      ctx.font = `700 ${choices.length > 10 ? 17 : 20}px "DM Sans", sans-serif`;
+      const fontSize = choices.length > 12 ? 24 : choices.length > 8 ? 28 : choices.length > 5 ? 34 : 42;
+      ctx.font = `700 ${fontSize}px "Trebuchet MS", sans-serif`;
       while (ctx.measureText(label).width > maxWidth && label.length > 4) label = `${label.slice(0, -2)}…`;
       ctx.fillStyle = '#29424a'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
       ctx.fillText(label, radius - 25, 0, maxWidth); ctx.restore();
@@ -125,9 +111,7 @@
       remove.addEventListener('click', () => { choices.splice(index, 1); render(); });
       item.append(label, remove); list.append(item);
     });
-    if (!choices.length) { const empty = document.createElement('li'); empty.className = 'empty-list'; empty.textContent = 'Qui compariranno le tue idee! Aggiungine almeno due per iniziare ✨'; list.append(empty); }
     spinButton.disabled = spinning || choices.length < 2;
-    hint.textContent = choices.length < 2 ? 'Aggiungi almeno 2 alternative per iniziare.' : 'La fortuna ama le opzioni!';
     wheelStage.classList.toggle('is-empty', choices.length === 0);
     wheel.setAttribute('aria-label', choices.length ? `Ruota con ${choices.length} alternative` : 'Ruota vuota');
     drawWheel();
@@ -178,7 +162,6 @@
         eggState.championMessageShown = true;
         showEggToast('Campionessa olimpica di indecisione! 🏅', 'champion');
       }
-      updateEncouragement();
       render(); openResult(index);
     });
   }
@@ -241,7 +224,6 @@
     if (legendModal.classList.contains('open')) closeLegend();
     else if (modal.classList.contains('open')) closeResult();
   });
-  updateEncouragement();
   render();
 
   if ('serviceWorker' in navigator) {

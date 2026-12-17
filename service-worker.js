@@ -1,4 +1,4 @@
-const CACHE_NAME = 'decidi-tu-v7';
+const CACHE_NAME = 'decidi-tu-v8';
 const APP_FILES = [
   './',
   './index.html',

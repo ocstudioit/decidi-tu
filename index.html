@@ -17,14 +17,11 @@
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Decidi Tu, inizio"><span class="brand-mark">D</span> DECIDI TU<span class="brand-stop">!</span></a>
-      <span class="top-note"><span class="live-dot"></span> OGGI SCEGLIE LA FORTUNA ✨</span>
     </header>
 
     <section class="intro" aria-labelledby="page-title">
-      <span class="eyebrow">EHI, INDECISA!</span>
       <h1 id="page-title">Non sai che fare?<br><span>Gira la ruota!</span></h1>
-      <p>Metti tutte le opzioni e lascia fare alla fortuna ✨</p>
-      <p class="pep-talk" id="pep-talk"><span aria-hidden="true">✦</span><span id="pep-talk-text">Qualunque cosa scegli, può essere quella giusta.</span></p>
+      <p>Aggiungi le opzioni. La ruota sceglie per te.</p>
     </section>
 
     <section class="game-layout" aria-label="Ruota delle decisioni">
@@ -36,26 +33,21 @@
           <div class="wheel-center" aria-hidden="true"><span>✦</span></div>
         </div>
         <button id="spin-button" class="spin-button" type="button"><span class="spin-icon">↻</span> GIRA LA RUOTA</button>
-        <p class="spin-hint" id="spin-hint">La fortuna ama le opzioni!</p>
       </section>
 
       <section class="choices-card" aria-labelledby="choices-title">
         <div class="card-heading">
-          <div><span class="eyebrow">IL TUO MINI-MENU</span><h2 id="choices-title">Cosa scegliamo?</h2></div>
+          <div><h2 id="choices-title">Le tue opzioni</h2></div>
           <span class="count-badge"><span id="choice-count">0</span></span>
         </div>
         <form id="choice-form" class="add-form">
           <label class="sr-only" for="choice-input">Aggiungi un’alternativa</label>
-          <input id="choice-input" name="choice" type="text" maxlength="36" placeholder="Es. Pizza 🍕" autocomplete="off" required>
+          <input id="choice-input" name="choice" type="text" maxlength="36" placeholder="Aggiungi un’opzione…" autocomplete="off" required>
           <button type="submit" aria-label="Aggiungi alternativa">+</button>
         </form>
-        <p class="form-hint">Aggiungi almeno due opzioni per partire.</p>
         <ul id="choice-list" class="choice-list" aria-live="polite"></ul>
-        <div class="list-footer"><span class="sparkle">✦</span> Più idee, più divertimento!</div>
       </section>
     </section>
-
-    <footer><span>DECIDI TU!</span> <span class="footer-note">Fatto con un pizzico di magia ✨</span></footer>
   </main>
 
   <div id="result-modal" class="modal" aria-hidden="true">

@@ -19,8 +19,6 @@ button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:tran
 .brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;font-weight:900;letter-spacing:.09em;text-decoration:none}
 .brand-mark{display:grid;place-items:center;width:25px;height:25px;background:var(--red);color:var(--card);font-family:Georgia,serif;font-size:17px;font-style:italic;letter-spacing:0}
 .brand-stop{color:var(--red);margin-left:-8px}
-.top-note{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.13em}
-.live-dot{width:7px;height:7px;background:var(--red);border-radius:50%}
 .intro{padding:27px 0 19px}
 .eyebrow{display:block;color:var(--red);font-size:9px;font-weight:850;letter-spacing:.16em}
 .intro h1{margin:10px 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(43px,12vw,55px);font-weight:700;line-height:.9;letter-spacing:-.06em}
@@ -40,7 +38,6 @@ button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:tran
 .spin-button:active,.retry-button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-dark)}
 .spin-button:disabled{opacity:.62;cursor:wait}
 .spin-icon{margin-right:8px;font-size:18px}
-.spin-hint{min-height:14px;margin:9px 0 0;color:var(--muted);font-size:10px;text-align:center}
 .choices-card{padding:18px 16px 14px;border:1px solid var(--ink);background:var(--card)}
 .card-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .card-heading h2{margin:5px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;letter-spacing:-.045em}
@@ -51,17 +48,11 @@ button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:tran
 .add-form input::placeholder{color:#99958a}
 .add-form button{width:49px;min-height:48px;border:0;background:var(--ink);color:var(--card);font-size:25px;font-weight:400;touch-action:manipulation}
 .add-form button:active{background:var(--red)}
-.form-hint{margin:8px 0 11px;color:var(--muted);font-size:10px}
 .choice-list{display:grid;max-height:174px;gap:0;overflow:auto;margin:0;padding:0;list-style:none;overscroll-behavior:contain}
 .choice-item{display:flex;min-height:42px;align-items:center;justify-content:space-between;gap:10px;padding:4px 3px;border-top:1px solid var(--line);font-size:13px;font-weight:650;animation:pop-in .2s ease-out}
 .choice-label{overflow-wrap:anywhere}
 .remove-button{flex:none;width:36px;height:36px;border:0;background:transparent;color:var(--muted);font-size:21px;line-height:1;touch-action:manipulation}
 .remove-button:active{color:var(--red)}
-.empty-list{padding:17px 4px;color:var(--muted);font-size:12px}
-.list-footer{margin-top:8px;padding-top:10px;border-top:1px solid var(--ink);color:var(--muted);font-size:10px}
-.sparkle{margin-right:5px;color:var(--red);font-size:14px}
-footer{display:flex;justify-content:space-between;margin-top:18px;color:var(--ink);font-size:8px;font-weight:900;letter-spacing:.12em}
-.footer-note{color:var(--muted);font-weight:500;letter-spacing:0}
 .modal{position:fixed;inset:0;z-index:10;display:grid;visibility:hidden;place-items:center;padding:20px max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));opacity:0;transition:opacity .2s,visibility .2s}
 .modal.open{visibility:visible;opacity:1}
 .modal-backdrop{position:absolute;inset:0;background:rgba(36,37,31,.74)}
@@ -92,7 +83,6 @@ footer{display:flex;justify-content:space-between;margin-top:18px;color:var(--in
   .choices-card{padding:28px 28px 20px}
   .card-heading h2{font-size:26px}
   .choice-list{max-height:228px}
-  footer{margin-top:27px}
 }
 @media(hover:hover) and (pointer:fine){.spin-button:hover,.retry-button:hover{background:#bd3927}.remove-button:hover{color:var(--red)}.accept-button:hover{color:var(--red)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -105,8 +95,6 @@ body{background-image:radial-gradient(ellipse at 12% 17%,#ffe4d8 0,transparent 2
 .brand{font-size:14px;letter-spacing:.07em}
 .brand-mark{width:30px;height:30px;border-radius:11px;background:var(--red);font-family:inherit;font-size:17px;font-style:normal;box-shadow:0 3px 0 var(--red-dark);transform:rotate(-5deg)}
 .brand-stop{color:#ff7180}
-.top-note{font-size:0}
-.live-dot{width:9px;height:9px;background:#ffc94f;box-shadow:0 0 0 4px #ffc94f35}
 .intro{text-align:center;padding-top:22px}
 .eyebrow{color:#ef7180;font-size:9px;letter-spacing:.14em}
 .intro h1{font-family:'Trebuchet MS','Arial Rounded MT Bold',system-ui,sans-serif;font-size:clamp(34px,10.5vw,49px);font-weight:900;letter-spacing:-.065em;line-height:.98}
@@ -123,7 +111,6 @@ body{background-image:radial-gradient(ellipse at 12% 17%,#ffe4d8 0,transparent 2
 .spin-button,.retry-button{border-radius:16px;background:var(--red);box-shadow:0 5px 0 var(--red-dark),0 9px 18px #7964f538;font-size:13px;letter-spacing:.035em}
 .spin-button{min-height:56px}
 .spin-button:active,.retry-button:active{box-shadow:0 2px 0 var(--red-dark)}
-.spin-hint{font-weight:600}
 .choices-card{padding:19px 17px 15px;border:1px solid #efebf5;border-radius:23px;background:#fff;box-shadow:0 10px 24px #51478312}
 .card-heading h2{font-family:'Trebuchet MS','Arial Rounded MT Bold',system-ui,sans-serif;font-size:21px;font-weight:900;letter-spacing:-.045em}
 .count-badge{border:0;background:#fff0c8;color:#8a6212;font-family:inherit;font-size:15px;font-weight:900}
@@ -131,7 +118,6 @@ body{background-image:radial-gradient(ellipse at 12% 17%,#ffe4d8 0,transparent 2
 .add-form input:focus{border-color:#9c8bff;box-shadow:0 0 0 4px #7964f51c}
 .add-form button{width:50px;border-radius:14px;background:#ff7180;box-shadow:0 4px 0 #de5566;font-size:28px}
 .add-form button:active{box-shadow:0 1px 0 #de5566}
-.form-hint{color:#9293a3;font-weight:600}
 .choice-list{gap:6px;max-height:180px}
 .choice-item{min-height:43px;padding:4px 6px 4px 11px;border:1px solid #f3edf0;border-radius:13px;background:#fff9f5;font-weight:700}
 .choice-item:nth-child(4n+2){background:#f7f5ff;border-color:#efecff}
@@ -142,10 +128,6 @@ body{background-image:radial-gradient(ellipse at 12% 17%,#ffe4d8 0,transparent 2
 .choice-item:nth-child(4n) .choice-label:before{background:#ffc94f}
 .remove-button{width:36px;height:36px;border-radius:50%;color:#aaa7b7}
 .remove-button:active{background:#ffe5e8;color:#e25769}
-.list-footer{border-color:#eeeaf3;font-weight:600}
-.sparkle{color:#ffc94f}
-footer{font-weight:900}
-.footer-note{font-weight:600}
 .modal-backdrop{background:rgba(38,39,62,.62);backdrop-filter:blur(3px)}
 .result-card{border:1px solid #eee9f5;border-radius:26px;background:#fff;box-shadow:0 18px 50px #24234235}
 .modal-close{border:0;border-radius:50%;background:#f3f1fa;color:#777b91}
@@ -153,17 +135,13 @@ footer{font-weight:900}
 .result-card h2{font-family:'Trebuchet MS','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:900}
 .result-choice{color:#7964f5;font-family:'Trebuchet MS','Arial Rounded MT Bold',system-ui,sans-serif;letter-spacing:-.045em}
 .accept-button{font-family:inherit}
-@media(min-width:390px){.top-note{font-size:8px;letter-spacing:.1em}.intro{padding-top:25px}}
+@media(min-width:390px){.intro{padding-top:25px}}
 @media(min-width:760px){.intro h1{font-size:67px}.wheel-stage{width:min(100%,410px)}.choices-card{padding:28px;border-radius:27px}.choice-list{max-height:228px}.card-heading h2{font-size:25px}}
 @media(hover:hover) and (pointer:fine){.spin-button:hover,.retry-button:hover{background:#6650e4;box-shadow:0 6px 0 var(--red-dark),0 12px 20px #7964f538}.remove-button:hover{background:#ffe5e8;color:#e25769}.add-form button:hover{background:#f65e70}}
 .wheel-stage:before,.wheel-stage:after{position:absolute;z-index:0;font-size:25px;line-height:1;pointer-events:none}
 .wheel-stage:before{top:13%;left:5%;color:#ff7180;content:"✦";transform:rotate(-16deg)}
 .wheel-stage:after{right:4%;bottom:16%;color:#ffc94f;content:"✧";font-size:30px;transform:rotate(12deg)}
 .wheel-stage.is-empty .wheel-center{display:none}
-.pep-talk{display:flex;width:calc(100% - 20px);min-width:0;min-height:36px;align-items:center;justify-content:center;gap:7px;max-width:330px;margin:9px 10px 0;padding:7px 12px;border:1px solid #e8eee8;border-radius:13px;background:#fffdf8;color:#738582;font-size:10px;font-weight:650;line-height:1.35;text-align:center}
-.intro .pep-talk{width:min(330px,100%);margin:14px auto 0;font-size:11px;line-height:1.35}
-.pep-talk > span:first-child{flex:none;color:#f2bd43;font-size:13px}
-.pep-talk #pep-talk-text{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 
 /* Palette: sea glass, sky blue, sunshine and soft peach. */
 :root{--paper:#fff9ed;--card:#fff;--ink:#29424a;--muted:#75888a;--line:#e4eeea;--red:#45ad9c;--red-dark:#2c8277;--lime:#ffd166}
@@ -171,7 +149,6 @@ html,body{background-color:#fff9ed}
 body{background-image:radial-gradient(ellipse at 12% 17%,#ffe8d6 0,transparent 21rem),radial-gradient(ellipse at 95% 47%,#dff5f4 0,transparent 24rem),linear-gradient(180deg,#fffaf2,#f3fbfa 100%)}
 .brand-mark{background:#45ad9c;box-shadow:0 3px 0 #2c8277}
 .brand-stop{color:#f3a277}
-.live-dot{background:#ffd166;box-shadow:0 0 0 4px #ffd16635}
 .eyebrow{color:#e79a69}
 .intro h1 span{color:#45ad9c}
 .wheel-glow{background:#aee8dd}
@@ -189,7 +166,7 @@ body{background-image:radial-gradient(ellipse at 12% 17%,#ffe8d6 0,transparent 2
 .choice-item:nth-child(4n+3) .choice-label:before{background:#5dbd9f}
 .choice-item:nth-child(4n) .choice-label:before{background:#f4c652}
 .remove-button:active{background:#fff0e8;color:#df8059}
-.sparkle,.result-confetti{color:#f2bd43}
+.result-confetti{color:#f2bd43}
 .result-card h2{color:#29424a}
 .result-choice{color:#3a9c8e}
 @media(hover:hover) and (pointer:fine){.spin-button:hover,.retry-button:hover{background:#368f83;box-shadow:0 6px 0 #2c8277,0 12px 20px #45ad9c38}.remove-button:hover{background:#fff0e8;color:#df8059}.accept-button:hover{color:#368f83}.add-form button:hover{background:#e98662}}
@@ -222,3 +199,8 @@ body{background-image:radial-gradient(ellipse at 12% 17%,#ffe8d6 0,transparent 2
 @keyframes rainbow-pop{0%,100%{filter:drop-shadow(0 8px 0 #d9d3e8)}50%{filter:drop-shadow(0 8px 0 #d9d3e8) brightness(1.12) saturate(1.3)}}
 @keyframes toast-sparkle{from{transform:scale(.8) rotate(-12deg)}to{transform:scale(1.25) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){#result-modal.fortune-win .result-confetti,.wheel-stage.rainbow-mode #wheel,.easter-toast[data-kind="celebration"]:before,.easter-toast[data-kind="celebration"]:after{animation:none}}
+/* Keep every option in its own row, including wrapped long labels. */
+.choice-list{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:12px;padding-top:4px;overflow-x:hidden}
+.choice-item{position:relative;flex:0 0 auto;width:100%;min-height:44px;margin:0;line-height:1.35;animation:none}
+.choice-label{min-width:0;flex:1 1 auto;line-height:1.35;overflow-wrap:anywhere}
+.remove-button{align-self:center}
