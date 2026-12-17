@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ed">
+  <meta name="description" content="Metti le tue opzioni sulla ruota e lascia scegliere alla fortuna.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Decidi Tu!">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>DECIDI TU! — La ruota delle scelte</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Decidi Tu, inizio"><span class="brand-mark">D</span> DECIDI TU<span class="brand-stop">!</span></a>
+      <span class="top-note"><span class="live-dot"></span> OGGI SCEGLIE LA FORTUNA ✨</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <span class="eyebrow">EHI, INDECISA!</span>
+      <h1 id="page-title">Non sai che fare?<br><span>Gira la ruota!</span></h1>
+      <p>Metti tutte le opzioni e lascia fare alla fortuna ✨</p>
+      <p class="pep-talk" id="pep-talk"><span aria-hidden="true">✦</span><span id="pep-talk-text">Qualunque cosa scegli, può essere quella giusta.</span></p>
+    </section>
+
+    <section class="game-layout" aria-label="Ruota delle decisioni">
+      <section class="wheel-panel" aria-label="Ruota della fortuna">
+        <div class="wheel-stage">
+          <div class="wheel-glow" aria-hidden="true"></div>
+          <div class="pointer" aria-hidden="true"><span></span></div>
+          <canvas id="wheel" width="640" height="640" aria-label="Ruota con le alternative inserite">Aggiungi almeno due alternative per usare la ruota.</canvas>
+          <div class="wheel-center" aria-hidden="true"><span>✦</span></div>
+        </div>
+        <button id="spin-button" class="spin-button" type="button"><span class="spin-icon">↻</span> GIRA LA RUOTA</button>
+        <p class="spin-hint" id="spin-hint">La fortuna ama le opzioni!</p>
+      </section>
+
+      <section class="choices-card" aria-labelledby="choices-title">
+        <div class="card-heading">
+          <div><span class="eyebrow">IL TUO MINI-MENU</span><h2 id="choices-title">Cosa scegliamo?</h2></div>
+          <span class="count-badge"><span id="choice-count">0</span></span>
+        </div>
+        <form id="choice-form" class="add-form">
+          <label class="sr-only" for="choice-input">Aggiungi un’alternativa</label>
+          <input id="choice-input" name="choice" type="text" maxlength="36" placeholder="Es. Pizza 🍕" autocomplete="off" required>
+          <button type="submit" aria-label="Aggiungi alternativa">+</button>
+        </form>
+        <p class="form-hint">Aggiungi almeno due opzioni per partire.</p>
+        <ul id="choice-list" class="choice-list" aria-live="polite"></ul>
+        <div class="list-footer"><span class="sparkle">✦</span> Più idee, più divertimento!</div>
+      </section>
+    </section>
+
+    <footer><span>DECIDI TU!</span> <span class="footer-note">Fatto con un pizzico di magia ✨</span></footer>
+  </main>
+
+  <div id="result-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <button class="modal-close" type="button" aria-label="Chiudi risultato" data-close>×</button>
+      <div class="result-confetti" aria-hidden="true">✦　✧　✦</div>
+      <span class="eyebrow">RULLO DI TAMBURI…</span>
+      <h2 id="result-title">E il destino dice…</h2>
+      <p id="result-choice" class="result-choice"></p>
+      <button id="retry-button" class="retry-button" type="button">NON MI PIACE, RIPROVA! <span>↻</span></button>
+      <button id="accept-button" class="accept-button" type="button">Ok, deciso!</button>
+    </section>
+  </div>
+  <div id="easter-toast" class="easter-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="legend-modal" class="modal legend-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-legend-close></div>
+    <section class="result-card legend-card" role="dialog" aria-modal="true" aria-labelledby="legend-title">
+      <button class="modal-close" type="button" aria-label="Chiudi schermata speciale" data-legend-close>×</button>
+      <div class="legend-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+      <span class="eyebrow">SEGRETO SBLOCCATO</span>
+      <h2 id="legend-title">HAI SBLOCCATO<br>IL LIVELLO LEGGENDA<br>DELL’INDECISIONE</h2>
+      <p>Sette tocchi. Zero decisioni. Una vera campionessa. 🏆</p>
+      <button class="legend-close-button" type="button" data-legend-close>Me lo merito!</button>
+    </section>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>
